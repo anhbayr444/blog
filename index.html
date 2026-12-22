@@ -150,30 +150,212 @@
         height: 56vh;
       }
     }
+
+    body {
+      background:
+        radial-gradient(ellipse at top right, var(--accent), transparent 46%),
+        linear-gradient(130deg, white, var(--paper));
+      min-height: 100svh;
+    }
+    main {
+      max-width: 1140px;
+      padding: 0 5vw 32px;
+    }
+    header {
+      padding: 28px 0;
+      font: italic bold 32px Georgia;
+    }
+    #add {
+      background: var(--accent);
+      color: var(--ink);
+      font-weight: 650;
+    }
+    section {
+      min-width: 0;
+    }
+    figure {
+      box-shadow: 0 16px 40px #24385920;
+      border: 6px solid white;
+      transform: rotate(-1deg);
+    }
+    #photo {
+      height: 54svh;
+      object-fit: contain;
+    }
+    .cover #photo {
+      object-fit: cover;
+    }
+    #theme {
+      background: #ffffffcf;
+      backdrop-filter: blur(12px);
+    }
+    figcaption {
+      font-size: 26px;
+      text-shadow: 0 1px 8px #152334;
+    }
+    #pick {
+      position: absolute;
+      bottom: 22px;
+      right: 18px;
+      z-index: 2;
+      border-radius: 50%;
+      font-size: 26px;
+      width: 54px;
+      height: 54px;
+      background: var(--accent);
+    }
+    aside {
+      margin-top: 22px;
+      background: #ffffffbd;
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: 0 12px 45px #17274509;
+    }
+    nav {
+      margin: 0 0 12px;
+    }
+    nav button {
+      background: var(--paper);
+      width: 44px;
+      height: 44px;
+    }
+    #days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      text-align: center;
+    }
+    #days button {
+      padding: 0;
+      aspect-ratio: 1;
+      background: transparent;
+      font-size: 14px;
+      position: relative;
+    }
+    #days button.chosen {
+      background: var(--ink);
+      color: white;
+    }
+    #days button.saved:after {
+      content: "";
+      position: absolute;
+      bottom: 3px;
+      left: 46%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #e9819c;
+    }
+    #days small {
+      opacity: 0.65;
+      padding: 6px 0;
+    }
+    #strip {
+      display: flex;
+      gap: 8px;
+      overflow: auto;
+      margin-top: 20px;
+    }
+    #strip button {
+      padding: 3px;
+      border-radius: 14px;
+    }
+    #strip img {
+      width: 65px;
+      height: 65px;
+      border-radius: 12px;
+    }
+    #strip .active {
+      background: var(--ink);
+    }
+    #preview {
+      height: 165px;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    #file {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+    #replace {
+      background: var(--accent);
+    }
+    @media (min-width: 800px) {
+      main {
+        display: grid;
+        grid-template-columns: 1.65fr 1fr;
+        gap: 0 34px;
+      }
+      header {
+        grid-column: span 2;
+      }
+      aside {
+        align-self: start;
+        margin: 0;
+      }
+      #photo {
+        height: 66vh;
+      }
+    }
+    @media (max-width: 500px) {
+      header {
+        font-size: 25px;
+        padding: 18px 0;
+      }
+      #add {
+        padding: 12px;
+      }
+      #photo {
+        height: 45svh;
+      }
+      figcaption {
+        font-size: 21px;
+        left: 14px;
+      }
+    }
   </style>
   <main>
-    <header>Бид хоёр<button id="add">＋ Нэмэх</button></header>
-    <figure id="frame">
-      <img id="photo" alt="" /><span id="theme"></span>
-      <figcaption id="dateText"></figcaption>
-    </figure>
-    <nav>
-      <button id="prev" aria-label="Өмнөх">←</button
-      ><input id="jump" type="date" aria-label="Огноо" /><button
-        id="next"
-        aria-label="Дараах"
-      >
-        →
-      </button>
-    </nav>
-    <h2 id="heading"></h2>
-    <p id="story"></p>
-    <button id="del">Устгах</button>
+    <header>Бид хоёр<button id="add">＋ Зураг нэмэх</button></header>
+    <section>
+      <figure id="frame">
+        <img id="photo" alt="" /><span id="theme"></span>
+        <figcaption id="dateText"></figcaption>
+        <button id="pick" aria-label="Зураг сонгох">＋</button>
+      </figure>
+      <div id="strip"></div>
+    </section>
+    <aside>
+      <nav>
+        <button id="prev" aria-label="Өмнөх">←</button
+        ><input id="jump" type="date" aria-label="Огноо" /><button
+          id="next"
+          aria-label="Дараах"
+        >
+          →
+        </button>
+      </nav>
+      <div id="days"></div>
+      <button id="write">✎ Тэмдэглэл</button>
+      <h2 id="heading"></h2>
+      <p id="story"></p>
+      <button id="del">Устгах</button>
+    </aside>
   </main>
+  <input id="upload" type="file" hidden accept="image/*" />
   <dialog id="modal">
     <form id="editor">
       <input id="day" type="date" required aria-label="Огноо" />
-      <input id="file" type="file" accept="image/*" aria-label="Зураг" />
+      <img id="preview" hidden alt="Сонгосон зураг" /><button
+        type="button"
+        id="replace"
+      >
+        Зураг сонгох</button
+      ><input hidden id="file" type="file" accept="image/*" />
       <select id="palette" aria-label="Өнгө"></select>
       <textarea id="note" rows="4" placeholder="Тэмдэглэл"></textarea>
       <footer>
@@ -195,10 +377,9 @@
     themes.forEach(([name], index) =>
       $("palette").add(new Option(name, index)),
     );
-    let rows = (JSON.parse(localStorage.getItem(key)) || []).filter(
-      (row) => !row.sample,
-    );
-    let index = rows.length - 1;
+    let rows = [],
+      index = -1,
+      db;
     const today = () => new Date().toLocaleDateString("sv-SE");
     function paint(id) {
       const [name, ink, paper, accent] = themes[id] || themes[0];
@@ -206,7 +387,51 @@
         document.body.style.setProperty("--" + key, color);
       $("theme").textContent = name;
     }
+    function calendar(date) {
+      const [year, month, day] = date.split("-").map(Number);
+      const grid = $("days");
+      grid.replaceChildren();
+      for (const name of ["Да", "Мя", "Лх", "Пү", "Ба", "Бя", "Ня"]) {
+        const label = document.createElement("small");
+        label.textContent = name;
+        grid.append(label);
+      }
+      for (let n = 1; n <= new Date(year, month, 0).getDate(); n++) {
+        const value = date.slice(0, 8) + String(n).padStart(2, "0");
+        const button = document.createElement("button");
+        button.textContent = n;
+        if (n === 1)
+          button.style.gridColumnStart =
+            ((new Date(year, month - 1, 1).getDay() + 6) % 7) + 1;
+        if (day === n) button.classList.add("chosen");
+        const match = rows.findIndex((row) => row.date === value);
+        if (match >= 0) button.classList.add("saved");
+        button.onclick = () => {
+          if (match >= 0) {
+            index = match;
+            render();
+          } else openEditor(value);
+        };
+        grid.append(button);
+      }
+    }
     function render() {
+      $("strip").replaceChildren();
+      rows.forEach((item, n) => {
+        if (!item.image) return;
+        const thumb = document.createElement("button");
+        const image = new Image();
+        image.src = item.image;
+        image.alt = item.date;
+        thumb.append(image);
+        if (n === index) thumb.className = "active";
+        thumb.onclick = () => {
+          index = n;
+          render();
+        };
+        $("strip").append(thumb);
+      });
+      calendar(rows[index]?.date || today());
       const row = rows[index];
       paint(row?.theme);
       $("frame").classList.toggle("cover", !row?.image);
@@ -222,16 +447,20 @@
       $("next").disabled = index >= rows.length - 1;
     }
     function commit(list, position) {
-      try {
-        localStorage.setItem(key, JSON.stringify(list));
-      } catch {
-        alert("Хадгалах зай хүрэлцэхгүй байна.");
+      if (!db) {
+        alert("Хадгалах эрхийг хөтөч дээрээ шалгаарай.");
         return;
       }
-      rows = list;
-      index = position;
-      render();
-      $("modal").close();
+      const tx = db.transaction("journal", "readwrite");
+      tx.objectStore("journal").put(list, key);
+      tx.onabort = () =>
+        alert("Хадгалж чадсангүй. Хөтчийн сул зайг шалгаарай.");
+      tx.oncomplete = () => {
+        rows = list;
+        index = position;
+        render();
+        $("modal").close();
+      };
     }
     $("prev").onclick = () => {
       index--;
@@ -257,41 +486,66 @@
           Math.min(index, rows.length - 2),
         );
     };
-    $("add").onclick = () => {
+
+    let previewUrl;
+    function openEditor(date, file) {
       $("editor").reset();
-      $("day").value = today();
+      $("day").value = date;
       $("modal").showModal();
       paint(0);
+      showFile(file);
+    }
+    function showFile(file) {
+      URL.revokeObjectURL(previewUrl);
+      $("preview").hidden = !file;
+      $("replace").textContent = file ? "Зураг солих" : "Зураг сонгох";
+      if (file) {
+        previewUrl = URL.createObjectURL(file);
+        $("preview").src = previewUrl;
+      }
+    }
+    $("add").onclick = $("pick").onclick = () => {
+      $("upload").value = "";
+      $("upload").click();
     };
+    $("upload").onchange = () => {
+      if ($("upload").files.length) openEditor(today(), $("upload").files[0]);
+    };
+    $("write").onclick = () => openEditor(today());
+    $("replace").onclick = () => $("file").click();
+    $("file").onchange = () => showFile($("file").files[0]);
     $("palette").onchange = () => paint($("palette").value);
-    $("modal").onclose = () => paint(rows[index]?.theme);
+    $("modal").onclose = () => {
+      showFile();
+      paint(rows[index]?.theme);
+    };
     $("cancel").onclick = () => $("modal").close();
     $("editor").onsubmit = async (event) => {
       event.preventDefault();
-      const file = $("file").files[0];
       const row = {
         date: $("day").value,
         body: $("note").value.trim(),
         theme: Number($("palette").value),
       };
-      if (!file && !row.body) return alert("Зураг эсвэл тэмдэглэл нэмээрэй.");
-      const button = event.submitter;
-      button.disabled = true;
+      const preview = $("preview");
+      if (preview.hidden && !row.body)
+        return alert("Зураг эсвэл тэмдэглэл нэмээрэй.");
+      const save = event.submitter;
+      save.disabled = true;
       try {
-        if (file) {
-          const bitmap = await createImageBitmap(file);
+        if (!preview.hidden) {
+          await preview.decode();
           const canvas = document.createElement("canvas");
           const scale = Math.min(
             1,
-            1200 / Math.max(bitmap.width, bitmap.height),
+            1600 / Math.max(preview.naturalWidth, preview.naturalHeight),
           );
-          canvas.width = Math.max(1, bitmap.width * scale);
-          canvas.height = Math.max(1, bitmap.height * scale);
+          canvas.width = Math.max(1, preview.naturalWidth * scale);
+          canvas.height = Math.max(1, preview.naturalHeight * scale);
           canvas
             .getContext("2d")
-            .drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-          bitmap.close();
-          row.image = canvas.toDataURL("image/jpeg", 0.8);
+            .drawImage(preview, 0, 0, canvas.width, canvas.height);
+          row.image = canvas.toDataURL("image/jpeg", 0.86);
         }
         if (!$("modal").open) return;
         const list = [...rows, row].sort((a, b) =>
@@ -299,11 +553,26 @@
         );
         commit(list, list.indexOf(row));
       } catch {
-        alert("Зургийг уншиж чадсангүй.");
+        alert("Зургийг уншиж чадсангүй. JPG эсвэл PNG сонгоорой.");
       } finally {
-        button.disabled = false;
+        save.disabled = false;
       }
     };
     render();
+    const request = indexedDB.open("photo-journal", 1);
+    request.onupgradeneeded = () => request.result.createObjectStore("journal");
+    request.onsuccess = () => {
+      db = request.result;
+      const read = db.transaction("journal").objectStore("journal").get(key);
+      read.onsuccess = () => {
+        rows =
+          read.result ??
+          JSON.parse(localStorage.getItem(key) || "[]").filter(
+            (row) => !row.sample,
+          );
+        index = rows.length - 1;
+        render();
+      };
+    };
   </script>
 </html>
